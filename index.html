@@ -148,6 +148,33 @@
           </div>
         </section>
 
+        <section id="dictionary" aria-labelledby="dictionary-title">
+          <h2 class="section-title" id="dictionary-title">
+            Словарь <span class="dict-count" id="dict-count">0</span>
+          </h2>
+          <div class="card">
+            <div class="dict-form">
+              <input id="dict-word" type="text" placeholder="Слово" aria-label="Слово" />
+              <input id="dict-translation" type="text" placeholder="Перевод" aria-label="Перевод" />
+              <button class="btn" id="dict-add" type="button">Добавить слово</button>
+              <button class="btn" id="dict-clear" type="button">Очистить словарь</button>
+              <button class="btn" id="dict-toggle" type="button" aria-expanded="true">Скрыть словарь</button>
+            </div>
+            <div id="dict-body">
+              <table class="dict-table">
+                <thead>
+                  <tr>
+                    <th>Слово</th>
+                    <th>Перевод</th>
+                    <th>Действие</th>
+                  </tr>
+                </thead>
+                <tbody id="dict-rows"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
         <section id="progress" aria-labelledby="progress-title">
           <h2 class="section-title" id="progress-title">Прогресс по словам</h2>
           <div class="card">

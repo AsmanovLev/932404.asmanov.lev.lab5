@@ -560,3 +560,54 @@ footer {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
+
+/* ---------- Лабораторная работа №5. DOM и localStorage ---------- */
+
+.dict-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.dict-form input {
+  flex: 1 1 12rem;
+  width: auto;
+}
+
+.dict-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.dict-table th,
+.dict-table td {
+  border-bottom: 1px solid var(--border-light);
+  text-align: left;
+  padding: 0.5rem 0.4rem;
+  vertical-align: middle;
+}
+
+.dict-table th {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.dict-table td:last-child {
+  width: 1%;
+  white-space: nowrap;
+}
+
+.dict-count {
+  display: inline-block;
+  border: 1px solid var(--border);
+  padding: 0 0.4rem;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.hidden {
+  display: none;
+}

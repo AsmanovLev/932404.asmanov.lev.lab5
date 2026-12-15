@@ -120,3 +120,138 @@ if (lab4Run) {
     );
   });
 }
+
+/* ---------- Лабораторная работа №5. DOM и localStorage ---------- */
+
+const DICT_KEY = "dictionary";
+const THEME_KEY = "theme";
+
+/* Тема: сохраняем выбор в localStorage и восстанавливаем при загрузке */
+if (localStorage.getItem(THEME_KEY) === "dark") {
+  root.dataset.theme = "dark";
+  themeToggle.textContent = "Светлая тема";
+}
+
+themeToggle.addEventListener("click", () => {
+  localStorage.setItem(THEME_KEY, root.dataset.theme === "dark" ? "dark" : "light");
+});
+
+/* Словарь: элементы страницы */
+const dictRows = document.getElementById("dict-rows");
+const dictWord = document.getElementById("dict-word");
+const dictTranslation = document.getElementById("dict-translation");
+const dictAdd = document.getElementById("dict-add");
+const dictClear = document.getElementById("dict-clear");
+const dictToggle = document.getElementById("dict-toggle");
+const dictBody = document.getElementById("dict-body");
+const dictCount = document.getElementById("dict-count");
+
+let dictionary = [];
+
+function saveDictionary() {
+  localStorage.setItem(DICT_KEY, JSON.stringify(dictionary));
+}
+
+function updateCount() {
+  if (dictCount) dictCount.textContent = dictionary.length;
+  if (dictBody) dictBody.setAttribute("aria-label", `Слов в словаре: ${dictionary.length}`);
+}
+
+function renderDictionary() {
+  if (!dictRows) return;
+  dictRows.innerHTML = "";
+
+  dictionary.forEach((item, index) => {
+    const row = document.createElement("tr");
+
+    const wordCell = document.createElement("td");
+    wordCell.textContent = item.word;
+    wordCell.setAttribute("lang", "de");
+
+    const translationCell = document.createElement("td");
+    translationCell.textContent = item.translation;
+
+    const actionCell = document.createElement("td");
+    const removeButton = document.createElement("button");
+    removeButton.className = "btn";
+    removeButton.type = "button";
+    removeButton.textContent = "Удалить";
+    removeButton.addEventListener("click", () => {
+      dictionary.splice(index, 1);
+      saveDictionary();
+      renderDictionary();
+    });
+    actionCell.appendChild(removeButton);
+
+    row.appendChild(wordCell);
+    row.appendChild(translationCell);
+    row.appendChild(actionCell);
+    dictRows.appendChild(row);
+  });
+
+  updateCount();
+}
+
+function addWord() {
+  if (!dictRows || !dictWord || !dictTranslation) {
+    console.log("Элемент не найден: словарь");
+    return;
+  }
+
+  const word = dictWord.value.trim();
+  const translation = dictTranslation.value.trim();
+
+  if (!word || !translation) {
+    alert("Заполните оба поля: слово и перевод.");
+    return;
+  }
+
+  dictionary.push({ word, translation });
+  saveDictionary();
+  renderDictionary();
+
+  dictWord.value = "";
+  dictTranslation.value = "";
+  dictWord.focus();
+}
+
+function clearDictionary() {
+  if (!dictRows) {
+    console.log("Элемент не найден: #dict-rows");
+    return;
+  }
+
+  if (dictionary.length === 0) {
+    alert("Словарь уже пуст.");
+    return;
+  }
+
+  dictionary = [];
+  saveDictionary();
+  renderDictionary();
+}
+
+function toggleDictionary() {
+  if (!dictBody || !dictToggle) {
+    console.log("Элемент не найден: #dict-body или #dict-toggle");
+    return;
+  }
+
+  const isHidden = dictBody.classList.toggle("hidden");
+  dictToggle.textContent = isHidden ? "Показать словарь" : "Скрыть словарь";
+  dictToggle.setAttribute("aria-expanded", String(!isHidden));
+}
+
+if (dictAdd) dictAdd.addEventListener("click", addWord);
+if (dictClear) dictClear.addEventListener("click", clearDictionary);
+if (dictToggle) dictToggle.addEventListener("click", toggleDictionary);
+
+/* Восстановление словаря при загрузке страницы */
+try {
+  const saved = JSON.parse(localStorage.getItem(DICT_KEY) || "[]");
+  if (Array.isArray(saved)) dictionary = saved;
+} catch (error) {
+  console.log("Не удалось прочитать словарь из localStorage:", error);
+  dictionary = [];
+}
+renderDictionary();
